@@ -7,7 +7,7 @@ GROUPS.forEach(g=>g.m.forEach(m=>BY[m.n]={...m,g:g.id}));
 const COL={eclipse:'#f1d28a',halfmoon:'#dbe6ff',dandelion:'#ffd740'},ST=['인지도','평판','결속'];
 let open=store.get(KEY)==='1';const peek=new Set(),sel={eclipse:0,halfmoon:0,dandelion:0};
 /* 실제로 있는 의상 그림 */
-const HAVE={eclipse:['m-formal','m-practice'],halfmoon:['m-stage','m-formal','m-practice'],dandelion:['m-stage','m-formal','m-practice','f-stage','f-formal','f-practice']};
+const HAVE={eclipse:['m-stage','m-formal','m-practice','f-stage','f-formal','f-practice'],halfmoon:['m-stage','m-formal','m-practice','f-stage','f-formal','f-practice'],dandelion:['m-stage','m-formal','m-practice','f-stage','f-formal','f-practice']};
 const bars=s=>`<div class="bars">${ST.map((t,i)=>`<span>${t}</span><i style="--v:${s[i]}%"></i><b>${s[i]}</b>`).join('')}</div>`;
 const EYE='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3l18 18M10.6 5.1A10 10 0 0 1 22 12a14 14 0 0 1-3 3.900M6.500 6.600A14 14 0 0 0 2 12s3.500 7 10 7a10 10 0 0 0 4.500-1M9.900 9.900a3 3 0 0 0 4.200 4.200"/></svg>';
 const veil=(id,label,body)=>open||peek.has(id)?`<div class="open"><h4>${label}</h4><p>${body}</p></div>`:`<button type="button" class="veil" data-veil="${id}">${EYE}<span>${label}<small>스포일러입니다. 누르면 이 부분만 열립니다</small></span></button>`;
